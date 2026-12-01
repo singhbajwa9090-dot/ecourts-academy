@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#15365b">
+<title>e-Courts Academy | Digital Legal Learning</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#172b45;line-height:1.6}
+header{background:#15365b;color:white;padding:20px 16px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-size:21px;font-weight:bold}
+nav a{color:white;text-decoration:none;font-size:13px;margin:5px}
+.hero{background:linear-gradient(135deg,#15365b,#2678a5);color:white;padding:55px 20px;text-align:center}
+.hero h1{font-size:34px;margin:0 0 12px}
+.hero p{max-width:600px;margin:10px auto}
+.btn{display:inline-block;background:#e8b84d;color:#17324e;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold;margin:10px 4px;border:0;cursor:pointer}
+.btn2{background:white;color:#15365b}
+.container{max-width:1000px;margin:auto;padding:28px 16px}
+h2{text-align:center;color:#15365b}
+.intro{text-align:center;color:#56677b}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:22px}
+.card{background:white;border-radius:13px;padding:20px;box-shadow:0 3px 14px #17324e12}
+.card h3{color:#1b527d;margin-top:5px}
+.symbol{font-size:30px}
+.tag{font-size:12px;color:#277b62;font-weight:bold}
+.steps{padding-left:22px}
+.steps li{margin:10px 0}
+.highlight{background:#e9f1fa;border-left:4px solid #2678a5;padding:16px;border-radius:7px}
+footer{background:#15365b;color:white;text-align:center;padding:25px 15px;font-size:13px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #ccd5df;border-radius:7px;margin:6px 0 12px;font-size:15px}
+#answer{background:#e9f1fa;padding:12px;border-radius:8px;margin-top:12px;display:none}
+@media(max-width:550px){.hero h1{font-size:27px}nav{justify-content:center}nav a{font-size:12px}}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+<div class="logo">⚖️ e-Courts Academy</div>
+<div>
+<a href="#home">Home</a>
+<a href="#courses">Courses</a>
+<a href="#tutor">AI Tutor</a>
+<a href="#about">About</a>
+</div>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<div class="tag" style="color:#ffe4a4">INDEPENDENT DIGITAL LEARNING PLATFORM</div>
+<h1>Learn. Practice. Master.</h1>
+<h3>ਕਾਨੂੰਨੀ ਸਿੱਖਿਆ ਹੁਣ ਸੌਖੀ ਪੰਜਾਬੀ ਵਿੱਚ</h3>
+<p>Practical Digital Court Training for Advocates and Court Employees.</p>
+<a class="btn" href="#courses">Explore Courses →</a>
+<a class="btn btn2" href="#practice">Practice Learning</a>
+</section>
+
+<section class="container" id="about">
+<h2>Welcome to e-Courts Academy</h2>
+<p class="intro">Learn digital court services through simple explanations, practical demonstrations and guided learning.</p>
+<div class="grid">
+<div class="card"><div class="symbol">🎓</div><h3>Easy Learning</h3><p>ਸੌਖੀ ਪੰਜਾਬੀ ਅਤੇ English ਵਿੱਚ step-by-step training.</p></div>
+<div class="card"><div class="symbol">💻</div><h3>Practical Training</h3><p>Learn through examples and practice exercises.</p></div>
+<div class="card"><div class="symbol">🤖</div><h3>AI Learning Support</h3><p>ਭਵਿੱਖ ਵਿੱਚ AI Tutor ਰਾਹੀਂ ਸਵਾਲਾਂ ਦੇ ਜਵਾਬ।</p></div>
+</div>
+</section>
+
+<section class="container" id="courses">
+<h2>Our Training Courses</h2>
+<p class="intro">Learn at your own pace.</p>
+<div class="grid">
+<div class="card">
+<div class="symbol">📁</div><span class="tag">BEGINNER</span>
+<h3>e-Filing 3.0 Training</h3>
+<p>Registration, login, new case filing, document upload and submission.</p>
+<a class="btn" href="#practice">Start Learning</a>
+</div>
+<div class="card">
+<div class="symbol">📄</div>
+<h3>Document Preparation</h3>
+<p>Learn about petitions, affidavits, Vakalatnama and PDF documents.</p>
+<a class="btn" href="#practice">Explore</a>
+</div>
+<div class="card">
+<div class="symbol">🏛️</div>
+<h3>Digital Court Services</h3>
+<p>Learn about court technology and online judicial services.</p>
+<a class="btn" href="#practice">Explore</a>
+</div>
+</div>
+</section>
+
+<section class="container" id="practice">
+<h2>e-Filing Practice Lab</h2>
+<p class="intro">Practice the basic steps using sample information only.</p>
+<div class="card">
+<h3>Demo Filing Exercise</h3>
+<label>Choose Case Type</label>
+<select id="caseType">
+<option>Civil Suit</option>
+<option>Criminal Complaint</option>
+<option>Bail Application</option>
+<option>Miscellaneous Application</option>
+</select>
+<label>Petitioner Name (Demo)</label>
+<input id="petitioner" placeholder="Enter sample name">
+<label>Respondent Name (Demo)</label>
+<input id="respondent" placeholder="Enter sample name">
+<button class="btn" onclick="practice()">Check Practice Details</button>
+<div id="result" class="highlight" style="display:none"></div>
+<p style="font-size:12px;color:#667">This is only an educational simulation. It does not submit a real court case.</p>
+</div>
+</section>
+
+<section class="container" id="tutor">
+<h2>Punjabi AI Learning Tutor</h2>
+<p class="intro">ਆਪਣੇ e-Filing ਸਵਾਲਾਂ ਬਾਰੇ ਪੁੱਛੋ।</p>
+<div class="card">
+<label>Your Question</label>
+<input id="question" placeholder="ਉਦਾਹਰਨ: Vakalatnama ਕੀ ਹੁੰਦਾ ਹੈ?">
+<button class="btn" onclick="askTutor()">Ask Tutor</button>
+<div id="answer"></div>
+<p style="font-size:12px;color:#667">Demo answers only. Live AI connection will be added in a future version.</p>
+</div>
+</section>
+
+<section class="container">
+<div class="highlight">
+<h3>Our Learning Mission</h3>
+<p>To make digital legal learning accessible, practical and understandable for everyone.</p>
+<p>ਸਾਡਾ ਮਕਸਦ ਹੈ ਕਿ ਹਰ ਵਿਅਕਤੀ ਡਿਜੀਟਲ ਅਦਾਲਤੀ ਸੇਵਾਵਾਂ ਨੂੰ ਆਸਾਨੀ ਨਾਲ ਸਿੱਖ ਸਕੇ।</p>
+</div>
+</section>
+
+<footer>
+<strong>e-Courts Academy</strong>
+<p>Learn. Practice. Master.</p>
+<p>Independent Educational Platform | Punjab, India</p>
+<p>Not an official Government or eCourts website.</p>
+<p>© 2026 e-Courts Academy</p>
+</footer>
+
+<script>
+function practice(){
+let p=document.getElementById('petitioner').value.trim();
+let r=document.getElementById('respondent').value.trim();
+let c=document.getElementById('caseType').value;
+let out=document.getElementById('result');
+if(!p||!r){alert('Please enter both sample names.');return;}
+out.style.display='block';
+out.innerHTML='<b>Practice Details</b><br>Case Type: '+c+'<br>Petitioner: '+escapeText(p)+'<br>Respondent: '+escapeText(r)+'<br><br>Next step: Prepare the petition and document checklist.';
+}
+function escapeText(s){
+return s.replace(/[&<>"']/g,function(c){
+return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+});
+}
+function askTutor(){
+let q=document.getElementById('question').value.toLowerCase();
+let a='This demo tutor will be connected to a verified Punjabi AI knowledge base in a future version.';
+if(q.includes('vakalatnama'))a='Vakalatnama ਉਹ ਦਸਤਾਵੇਜ਼ ਹੈ ਜਿਸ ਰਾਹੀਂ ਪੱਖਕਾਰ ਆਪਣੇ Advocate ਨੂੰ ਆਪਣੀ ਨੁਮਾਇੰਦਗੀ ਕਰਨ ਦਾ ਅਧਿਕਾਰ ਦਿੰਦਾ ਹੈ।';
+else if(q.includes('cnr'))a='CNR Number ਕੇਸ ਦੀ ਵਿਲੱਖਣ ਪਛਾਣ ਲਈ ਵਰਤਿਆ ਜਾਣ ਵਾਲਾ 16-character number ਹੈ।';
+else if(q.includes('defect'))a='Defect ਦਾ ਮਤਲਬ Registry ਵੱਲੋਂ ਦੱਸੀ ਗਈ ਕਮੀ ਹੈ। ਉਸ ਨੂੰ ਠੀਕ ਕਰਕੇ portal ਦੇ ਨਿਯਮਾਂ ਅਨੁਸਾਰ ਦੁਬਾਰਾ submit ਕਰਨਾ ਹੁੰਦਾ ਹੈ।';
+else if(q.includes('pdf')||q.includes('upload'))a='Documents ਨੂੰ portal ਦੀਆਂ PDF, size ਅਤੇ format requirements ਅਨੁਸਾਰ ਤਿਆਰ ਕਰਕੇ ਸਹੀ document category ਵਿੱਚ upload ਕਰੋ।';
+document.getElementById('answer').style.display='block';
+document.getElementById('answer').textContent=a;
+}
+</script>
+</body>
+</html>
